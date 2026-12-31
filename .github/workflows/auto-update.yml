@@ -1,0 +1,69 @@
+name: Daily check and publish
+
+# What this does, every morning and after every change you make:
+#   1. opens every official link and writes the result to data/status.js
+#   2. saves that file to the repository
+#   3. publishes the site
+# Needs: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 0 * * *"        # 06:00 India time, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check every official link and read closing dates
+        id: robot
+        run: node .github/scripts/auto-update.mjs
+
+      - name: Save the result to the repository
+        run: |
+          git config user.name "internship-site-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.js
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Daily status update"
+            git pull --rebase --autostash || true
+            git push || echo "Could not save this time; the site is still published below."
+          fi
+
+      - name: Tell the maintainer when a listing was hidden because its page is gone
+        if: steps.robot.outputs.newly_dead != '0' && steps.robot.outputs.newly_dead != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "Internship links that stopped working in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file link-report.md
+          else
+            gh issue create --title "Internship links that stopped working" --body-file link-report.md
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
