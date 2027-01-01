@@ -1,7 +1,7 @@
 /* Written by the daily robot (.github/scripts/auto-update.mjs). Do not edit by hand:
    it is replaced on every run. To switch the robot's effects off, see SITE.auto in internships.js. */
 window.STATUS = {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "hideAfter": 2,
  "items": {
   "pm-internship-scheme": {
@@ -27,9 +27,9 @@ window.STATUS = {
    "detail": "200"
   },
   "iitd-srfp": {
-   "link": "ok",
+   "link": "blocked",
    "fails": 0,
-   "detail": "200"
+   "detail": "no response (ETIMEDOUT)"
   },
   "iiitb-srip": {
    "link": "ok",
@@ -129,9 +129,9 @@ window.STATUS = {
    "detail": "200"
   },
   "ncra-vsrp": {
-   "link": "dead",
-   "fails": 1,
-   "detail": "address not found"
+   "link": "ok",
+   "fails": 0,
+   "detail": "200"
   },
   "iitk-surge": {
    "link": "ok",
@@ -217,7 +217,7 @@ window.STATUS = {
   },
   "https://www.nxp.com/company/about-nxp/our-team-members/future-talent:FUTURE-TALENT": {
    "link": "dead",
-   "fails": 1,
+   "fails": 2,
    "detail": "HTTP 404"
   },
   "https://www.st.com/content/st_com/en/about/careers/intern_thesis.htgy.html": {
