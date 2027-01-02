@@ -15,9 +15,9 @@ window.STATUS = {
    "detail": "200"
   },
   "iitkgp-grishma": {
-   "link": "ok",
+   "link": "blocked",
    "fails": 0,
-   "detail": "200",
+   "detail": "no response (UND_ERR_CONNECT_TIMEOUT)",
    "closed": true,
    "closedEvidence": "In Apply Now Program Details Applications are closed. Browse open projects Overvie"
   },
@@ -27,9 +27,9 @@ window.STATUS = {
    "detail": "200"
   },
   "iitd-srfp": {
-   "link": "ok",
+   "link": "blocked",
    "fails": 0,
-   "detail": "200"
+   "detail": "no response (ETIMEDOUT)"
   },
   "iiitb-srip": {
    "link": "ok",
@@ -154,9 +154,9 @@ window.STATUS = {
    "detail": "200"
   },
   "bosch-india-internships": {
-   "link": "ok",
+   "link": "blocked",
    "fails": 0,
-   "detail": "200"
+   "detail": "no response (UND_ERR_CONNECT_TIMEOUT)"
   },
   "nokia-india-students": {
    "link": "ok",
@@ -217,7 +217,7 @@ window.STATUS = {
   },
   "https://www.nxp.com/company/about-nxp/our-team-members/future-talent:FUTURE-TALENT": {
    "link": "dead",
-   "fails": 1,
+   "fails": 2,
    "detail": "HTTP 404"
   },
   "https://www.st.com/content/st_com/en/about/careers/intern_thesis.htgy.html": {
